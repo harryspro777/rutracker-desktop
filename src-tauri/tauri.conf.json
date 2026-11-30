@@ -32,7 +32,7 @@
   "bundle": {
     "active": true,
     "targets": ["deb", "appimage"],
-    "category": "Network",
+    "category": "Utility",
     "shortDescription": "Нативный клиент RuTracker.org",
     "longDescription": "Десктопный клиент RuTracker.org для Arch Linux с поиском, раздачами, комментариями, magnet-ссылками и Material Design 3.",
     "icon": [

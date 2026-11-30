@@ -1,5 +1,12 @@
 # RuTracker Desktop
 
+> [!WARNING]
+> **100% вайбкод.** Проект полностью сгенерирован ИИ-агентом в диалоге с
+> пользователем: архитектура, Rust-код, UI, тесты, документация и упаковка.
+> Код не проходил независимый ручной аудит и не позиционируется как
+> production-ready. Проверяйте сетевую безопасность, обновляйте зависимости и
+> используйте на свой риск.
+
 Нативный клиент [RuTracker.org](https://rutracker.org) для Linux, написанный на
 Rust. Интерфейс — Material Design 3 expressive на статическом HTML/CSS/JS
 (без Node.js и сборщика), окно — Tauri 2, тема автоматически подхватывается из
@@ -137,6 +144,25 @@ docs                      архитектура и скриншоты
 sudo pacman -S --needed base-devel rust webkit2gtk-4.1 gtk3 xdg-utils pkgconf
 ```
 
+## Потребление памяти
+
+Замер release-сборки на Arch Linux с WebKitGTK 4.1, окно 1280×840, тема
+Noctalia, после запуска и загрузки интерфейса (без активного поиска и открытой
+раздачи):
+
+| Процесс | PSS | RSS |
+| --- | ---: | ---: |
+| `rutracker-desktop` | ≈ 119 MiB | ≈ 308 MiB |
+| `WebKitNetworkProcess` | ≈ 32 MiB | ≈ 67 MiB |
+| `WebKitWebProcess` | ≈ 191 MiB | ≈ 376 MiB |
+| **Итого** | **≈ 343 MiB** | **≈ 750 MiB** |
+
+PSS — более честная оценка: общие библиотеки WebKit/GTK считаются один раз.
+Суммарный RSS выше, потому что одни и те же страницы памяти входят в несколько
+процессов. Потребление заметно вырастет при открытии тяжёлой раздачи с
+картинками, длинным описанием и комментариями; значительную часть памяти
+занимает сам WebKitGTK, а не Rust-код приложения.
+
 ## Сборка и запуск
 
 ```bash
@@ -162,6 +188,26 @@ scripts/check.sh
 Скрипт запускает `cargo fmt --check`, `cargo clippy --workspace --all-targets
 -- -D warnings`, `cargo test --workspace` и `node --check ui/app.js` (если Node
 установлен).
+
+## Готовые сборки
+
+В [GitHub Releases](https://github.com/harryspro777/rutracker-desktop/releases/latest)
+публикуется AppImage — один исполняемый файл, не требующий установки:
+
+```bash
+chmod +x rutracker-desktop_0.1.0_amd64.AppImage
+./rutracker-desktop_0.1.0_amd64.AppImage
+```
+
+Если в системе нет FUSE:
+
+```bash
+./rutracker-desktop_0.1.0_amd64.AppImage --appimage-extract-and-run
+```
+
+Для Arch Linux также прикладывается обычный пакет
+`rutracker-desktop-0.1.0-1-x86_64.pkg.tar.zst`; он ставится через
+`sudo pacman -U`.
 
 ## Пакет Arch Linux
 
