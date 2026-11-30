@@ -1,0 +1,29 @@
+[package]
+name = "rutracker-client"
+description = "RuTracker HTTP client, cp1251 decoder and HTML parsers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rutracker-core = { path = "../rutracker-core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+scraper.workspace = true
+encoding_rs.workspace = true
+url.workspace = true
+chrono.workspace = true
+ammonia.workspace = true
+base64.workspace = true
+cookie_store.workspace = true
+reqwest_cookie_store.workspace = true
+percent-encoding = "2"
+async-trait.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

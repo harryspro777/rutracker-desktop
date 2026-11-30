@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.rutracker.desktop</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>RuTracker Desktop</name>
+  <summary>Native RuTracker.org client with Material Design 3</summary>
+  <summary xml:lang="ru">Нативный клиент RuTracker.org в стиле Material Design 3</summary>
+  <description>
+    <p>
+      RuTracker Desktop is a native Linux client for RuTracker.org built with Rust,
+      Tauri 2 and a static Material Design 3 frontend. It decodes windows-1251 pages,
+      keeps the session in an encrypted cookie jar, supports HTTP/SOCKS5 proxies and
+      follows the Noctalia Shell v5 / Matugen palette at runtime.
+    </p>
+    <p xml:lang="ru">
+      RuTracker Desktop — нативный клиент RuTracker.org на Rust, Tauri 2 и
+      статическом frontend в стиле Material Design 3. Декодирует windows-1251,
+      хранит сессию в зашифрованном cookie jar, поддерживает HTTP/SOCKS5-прокси
+      и автоматически подхватывает палитру Noctalia Shell v5 / Matugen.
+    </p>
+    <ul>
+      <li>Search with sections, sorting, time filters and seed filtering</li>
+      <li>Topic descriptions, spoilers, posters, screenshots, MediaInfo and comments</li>
+      <li>Torrent file listing, magnet links, qBittorrent and Transmission WebUI</li>
+      <li>Dynamic MD3 tokens with light and dark fallbacks</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">rutracker-desktop.desktop</launchable>
+  <url type="homepage">https://github.com/harryspro777/rutracker-desktop</url>
+  <developer id="org.rutracker.desktop">
+    <name>RuTracker Desktop contributors</name>
+  </developer>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+    <category>P2P</category>
+  </categories>
+  <releases>
+    <release version="0.1.0" date="2026-11-29">
+      <description>
+        <p>First public prototype: search, topics, comments, torrents and MD3 theming.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -1,0 +1,20 @@
+[package]
+name = "rutracker-theme"
+description = "Noctalia Shell v5 / Matugen theme discovery and Material Design 3 token mapping"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rutracker-core = { path = "../rutracker-core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+notify.workspace = true
+toml.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

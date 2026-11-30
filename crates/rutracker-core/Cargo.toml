@@ -1,0 +1,20 @@
+[package]
+name = "rutracker-core"
+description = "Shared configuration, paths and secret storage for RuTracker Desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+url.workspace = true
+keyring.workspace = true
+aes-gcm.workspace = true
+getrandom.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

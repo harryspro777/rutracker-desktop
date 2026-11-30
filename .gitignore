@@ -1,0 +1,17 @@
+/target
+**/target
+/src-tauri/target
+/node_modules
+/dist
+/packaging/src
+/packaging/pkg
+*.tar.gz
+*.pkg.tar.zst
+*.deb
+*.AppImage
+.DS_Store
+.idea
+.vscode
+*.log
+# Внутренний handoff-файл, не для публичного репозитория
+instructions.txt

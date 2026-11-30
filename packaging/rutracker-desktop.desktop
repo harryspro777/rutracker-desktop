@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=RuTracker Desktop
+Name[ru]=RuTracker Desktop
+GenericName=BitTorrent tracker client
+GenericName[ru]=Клиент RuTracker
+Comment=Search, browse and download torrents from RuTracker.org
+Comment[ru]=Поиск, просмотр и скачивание раздач с RuTracker.org
+Exec=rutracker-desktop
+Icon=rutracker-desktop
+Terminal=false
+Categories=Network;FileTransfer;P2P;
+Keywords=rutracker;tracker;torrent;magnet;cp1251;
+Keywords[ru]=рутрекер;торрент;раздачи;магнет;трекер;
+StartupNotify=true
+StartupWMClass=rutracker-desktop

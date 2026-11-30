@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101713">
+  <title>RuTracker Desktop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="8.5" cy="17" r="2.2"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21V9M12 9c0-3.3 2.2-5.5 5.5-5.5C17.5 6.8 15.3 9 12 9zM12 14c0-3-2-5-5-5 0 3 2 5 5 5z"/></symbol>
+    <symbol id="i-leech" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-size" viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 12h8"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14.4 9l6.6 2.4-6.6 2.4L12 20.5 9.6 13.8 3 11.4 9.6 9z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M4 15h14M10 3 8 21M16 3l-2 18"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="app">
+    <nav class="rail" aria-label="Основная навигация">
+      <div class="rail__brand" title="RuTracker Desktop">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 8v17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="m15 20 9 9 9-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 36h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-word">RT</span>
+      </div>
+
+      <div class="rail__destinations">
+        <button class="rail-item is-active" type="button" data-view="search" aria-current="page" title="Поиск">
+          <span class="rail-item__indicator" aria-hidden="true"></span>
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <span class="rail-item__label">Поиск</span>
+        </button>
+        <button class="rail-item" type="button" data-view="downloads" title="Загрузки">
+          <span class="rail-item__indicator" aria-hidden="true"></span>
+          <svg class="icon"><use href="#i-clock"></use></svg>
+          <span class="rail-item__label">Загрузки</span>
+        </button>
+        <button class="rail-item" type="button" data-view="settings" title="Настройки">
+          <span class="rail-item__indicator" aria-hidden="true"></span>
+          <svg class="icon"><use href="#i-settings"></use></svg>
+          <span class="rail-item__label">Настройки</span>
+        </button>
+      </div>
+
+      <div class="rail__spacer"></div>
+
+      <div class="rail__bottom">
+        <button class="icon-button rail-theme" id="theme-quick" type="button" title="Переключить тему" aria-label="Переключить тему">
+          <svg class="icon"><use href="#i-sun"></use></svg>
+        </button>
+        <button class="account-button" id="account-button" type="button" title="Аккаунт" aria-label="Аккаунт">
+          <span class="account-button__avatar" id="account-avatar">Г</span>
+          <span class="account-button__dot" id="account-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__heading">
+          <span class="eyebrow" id="page-eyebrow">RuTracker.org</span>
+          <h2 id="page-title">Поиск раздач</h2>
+        </div>
+        <div class="topbar__actions">
+          <div class="status-chip" id="connection-chip" title="Статус сессии">
+            <span class="status-chip__dot"></span>
+            <span id="connection-label">Гость</span>
+          </div>
+          <button class="button button--tonal button--small" id="login-top" type="button">
+            <svg class="icon"><use href="#i-user"></use></svg>
+            <span>Войти</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- Search -->
+        <section class="view view--search is-active" id="view-search" aria-labelledby="page-title">
+          <div class="hero">
+            <div class="hero__copy">
+              <span class="eyebrow eyebrow--accent"><span class="pulse-dot"></span> Крупнейший русскоязычный трекер</span>
+              <h1>Найдите то,<br><em>что ищете</em></h1>
+              <p>Фильмы, сериалы, музыка, книги и игры — поиск идёт через вашу сессию RuTracker, а раздачи открываются прямо в приложении.</p>
+              <div class="hero__hints">
+                <span class="key-hint"><kbd>/</kbd> фокус на поиске</span>
+                <span class="key-hint"><kbd>Esc</kbd> закрыть окно</span>
+              </div>
+            </div>
+            <div class="hero__art" aria-hidden="true">
+              <div class="orb orb--one"></div>
+              <div class="orb orb--two"></div>
+              <div class="orb__ring orb__ring--one"></div>
+              <div class="orb__ring orb__ring--two"></div>
+              <div class="orb__glyph"><svg class="icon"><use href="#i-search"></use></svg></div>
+              <span class="float-chip float-chip--seeds"><svg class="icon"><use href="#i-seed"></use></svg> 1.2M сидов</span>
+              <span class="float-chip float-chip--files"><svg class="icon"><use href="#i-file"></use></svg> 4.8M раздач</span>
+            </div>
+          </div>
+
+          <form class="searchbar" id="search-form" role="search" autocomplete="off">
+            <svg class="icon searchbar__icon"><use href="#i-search"></use></svg>
+            <input id="search-input" name="query" type="search" placeholder="Название раздачи, актёр, исполнитель, релиз…" aria-label="Поисковый запрос" spellcheck="false">
+            <button class="icon-button searchbar__filter" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters" title="Фильтры">
+              <svg class="icon"><use href="#i-tune"></use></svg>
+              <span class="filter-count" id="filter-count" hidden>0</span>
+            </button>
+            <button class="searchbar__submit" type="submit" title="Найти" aria-label="Найти">
+              <svg class="icon"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </form>
+
+          <div class="filters" id="filters" hidden>
+            <div class="filters__grid">
+              <label class="field field--select">
+                <span class="field__label">Раздел</span>
+                <span class="select-wrap">
+                  <select id="filter-category">
+                    <option value="-1">Все разделы</option>
+                  </select>
+                  <svg class="icon select-wrap__icon"><use href="#i-chevron-down"></use></svg>
+                </span>
+              </label>
+              <label class="field field--select">
+                <span class="field__label">Сортировка</span>
+                <span class="select-wrap">
+                  <select id="filter-sort">
+                    <option value="date">По дате</option>
+                    <option value="seeds">По сидам</option>
+                    <option value="leeches">По личам</option>
+                    <option value="size">По размеру</option>
+                    <option value="downloads">По скачиваниям</option>
+                    <option value="title">По названию</option>
+                  </select>
+                  <svg class="icon select-wrap__icon"><use href="#i-chevron-down"></use></svg>
+                </span>
+              </label>
+              <label class="field field--select">
+                <span class="field__label">Период</span>
+                <span class="select-wrap">
+                  <select id="filter-time">
+                    <option value="all">За всё время</option>
+                    <option value="today">Сегодня</option>
+                    <option value="threeDays">За 3 дня</option>
+                    <option value="week">За неделю</option>
+                    <option value="twoWeeks">За 2 недели</option>
+                    <option value="month">За месяц</option>
+                  </select>
+                  <svg class="icon select-wrap__icon"><use href="#i-chevron-down"></use></svg>
+                </span>
+              </label>
+              <div class="field">
+                <span class="field__label">Порядок</span>
+                <div class="segmented" role="group" aria-label="Порядок сортировки">
+                  <button type="button" class="segmented__item" data-order="desc" aria-pressed="true">Сначала новые</button>
+                  <button type="button" class="segmented__item" data-order="asc" aria-pressed="false">Сначала старые</button>
+                </div>
+              </div>
+            </div>
+            <div class="filters__row">
+              <label class="switch-field">
+                <span class="switch">
+                  <input type="checkbox" id="filter-seeded" checked>
+                  <span class="switch__track"><span class="switch__thumb"></span></span>
+                </span>
+                <span>
+                  <span class="switch-field__title">Только с сидами</span>
+                  <span class="switch-field__hint">Скрыть раздачи без активных сидов</span>
+                </span>
+              </label>
+              <label class="field field--compact">
+                <span class="field__label">Минимум сидов</span>
+                <input id="filter-min-seeds" type="number" min="0" max="9999" step="1" value="1" inputmode="numeric">
+              </label>
+              <button class="text-button filters__reset" id="filters-reset" type="button">
+                <svg class="icon"><use href="#i-refresh"></use></svg> Сбросить
+              </button>
+            </div>
+          </div>
+
+          <div class="results-head">
+            <div>
+              <h2 id="results-title">Раздачи</h2>
+              <p id="results-subtitle">Введите запрос или выберите раздел, чтобы начать поиск.</p>
+            </div>
+            <div class="results-head__actions">
+              <button class="icon-button" id="refresh-search" type="button" title="Обновить результаты" aria-label="Обновить результаты">
+                <svg class="icon"><use href="#i-refresh"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chips" id="active-filters"></div>
+
+          <div class="skeleton-list" id="search-skeleton" hidden>
+            <div class="skeleton-card"><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span></div>
+            <div class="skeleton-card"><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span></div>
+            <div class="skeleton-card"><span class="skeleton skeleton--bar"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span></div>
+          </div>
+
+          <div class="state-card" id="search-empty" hidden>
+            <div class="state-card__icon"><svg class="icon"><use href="#i-search"></use></svg></div>
+            <h3 id="search-empty-title">Пока ничего не найдено</h3>
+            <p id="search-empty-text">Попробуйте изменить запрос или снять фильтр «Только с сидами».</p>
+            <button class="button button--tonal" id="search-empty-action" type="button">Сбросить фильтры</button>
+          </div>
+
+          <div class="results" id="results" aria-live="polite"></div>
+          <nav class="pagination" id="pagination" aria-label="Страницы результатов" hidden></nav>
+        </section>
+
+        <!-- Topic -->
+        <section class="view view--topic" id="view-topic" aria-label="Страница раздачи">
+          <div class="topic-topline">
+            <button class="text-button" id="topic-back" type="button"><svg class="icon"><use href="#i-back"></use></svg> Назад к поиску</button>
+            <span class="topic-topline__category" id="topic-category"></span>
+          </div>
+          <div id="topic-loading" class="topic-loading" hidden>
+            <div class="skeleton skeleton--hero"></div>
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--line"></div>
+            <div class="skeleton skeleton--line skeleton--short"></div>
+          </div>
+          <div id="topic-content"></div>
+        </section>
+
+        <!-- Downloads -->
+        <section class="view view--downloads" id="view-downloads" aria-labelledby="downloads-title">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">Локальная история</span>
+              <h1 id="downloads-title">Загрузки</h1>
+              <p>Скачанные .torrent-файлы и раздачи, отправленные в torrent-клиент.</p>
+            </div>
+            <div class="page-heading__actions">
+              <button class="button button--outlined" id="open-downloads-dir" type="button"><svg class="icon"><use href="#i-folder"></use></svg> Папка загрузок</button>
+              <button class="button button--text" id="clear-downloads" type="button"><svg class="icon"><use href="#i-trash"></use></svg> Очистить</button>
+            </div>
+          </div>
+          <div class="downloads-list" id="downloads-list"></div>
+          <div class="state-card" id="downloads-empty" hidden>
+            <div class="state-card__icon"><svg class="icon"><use href="#i-download"></use></svg></div>
+            <h3>История пуста</h3>
+            <p>Скачайте .torrent из раздачи или отправьте её в qBittorrent / Transmission — запись появится здесь.</p>
+            <button class="button button--tonal" type="button" data-view="search">Перейти к поиску</button>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="view view--settings" id="view-settings" aria-labelledby="settings-title">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">Приложение</span>
+              <h1 id="settings-title">Настройки</h1>
+              <p>Сеть, загрузки, torrent-клиент и тема оформления.</p>
+            </div>
+            <div class="page-heading__actions">
+              <button class="button button--text" id="settings-refresh-theme" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> Обновить тему</button>
+            </div>
+          </div>
+
+          <form id="settings-form" novalidate>
+            <div class="settings-grid">
+              <section class="settings-card settings-card--account" id="settings-card-account">
+                <div class="settings-card__head">
+                  <span class="settings-card__icon"><svg class="icon"><use href="#i-user"></use></svg></span>
+                  <div>
+                    <h3>Аккаунт</h3>
+                    <p id="settings-account-status">Вход не выполнен</p>
+                  </div>
+                </div>
+                <div class="settings-card__body">
+                  <label class="switch-field">
+                    <span class="switch">
+                      <input type="checkbox" id="settings-remember">
+                      <span class="switch__track"><span class="switch__thumb"></span></span>
+                    </span>
+                    <span>
+                      <span class="switch-field__title">Запоминать пароль</span>
+                      <span class="switch-field__hint">Пароль хранится в системном keyring или в зашифрованном файле</span>
+                    </span>
+                  </label>
+                  <div class="inline-actions">
+                    <button class="button button--tonal button--small" id="settings-login" type="button"><svg class="icon"><use href="#i-key"></use></svg> Войти</button>
+                    <button class="button button--outlined button--small" id="settings-logout" type="button"><svg class="icon"><use href="#i-logout"></use></svg> Выйти</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-card settings-card--theme" id="settings-card-theme">
+                <div class="settings-card__head">
+                  <span class="settings-card__icon"><svg class="icon"><use href="#i-spark"></use></svg></span>
+                  <div>
+                    <h3>Тема</h3>
+                    <p id="settings-theme-source">Material Design 3</p>
+                  </div>
+                </div>
+                <div class="settings-card__body">
+                  <label class="field field--select">
+                    <span class="field__label">Источник палитры</span>
+                    <span class="select-wrap">
+                      <select id="settings-theme-source-select">
+                        <option value="auto">Авто — Noctalia, затем Matugen</option>
+                        <option value="noctalia">Noctalia / Hyprland</option>
+                        <option value="matugen">Matugen</option>
+                        <option value="gtk">GTK 4 / GTK 3</option>
+                        <option value="pywal">pywal</option>
+                      </select>
+                      <svg class="icon select-wrap__icon"><use href="#i-chevron-down"></use></svg>
+                    </span>
+                    <span class="field__hint">Если выбранный источник недоступен, приложение вернётся к автоопределению.</span>
+                  </label>
+                  <label class="field field--select">
+                    <span class="field__label">Режим</span>
+                    <span class="select-wrap">
+                      <select id="settings-theme-mode">
+                        <option value="auto">Как в системе (Noctalia / GTK)</option>
+                        <option value="dark">Тёмная</option>
+                        <option value="light">Светлая</option>
+                      </select>
+                      <svg class="icon select-wrap__icon"><use href="#i-chevron-down"></use></svg>
+                    </span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Свой файл палитры</span>
+                    <input id="settings-theme-file" type="text" placeholder="~/.config/noctalia/palettes/my.json" spellcheck="false">
+                    <span class="field__hint">Noctalia Lua, JSON, Matugen, GTK CSS, pywal или QML. Имеет приоритет только в режиме «Авто».</span>
+                  </label>
+                  <div class="theme-preview" id="theme-preview">
+                    <span class="theme-preview__swatch theme-preview__swatch--primary"></span>
+                    <span class="theme-preview__swatch theme-preview__swatch--secondary"></span>
+                    <span class="theme-preview__swatch theme-preview__swatch--tertiary"></span>
+                    <span class="theme-preview__swatch theme-preview__swatch--surface"></span>
+                    <span class="theme-preview__swatch theme-preview__swatch--error"></span>
+                    <span class="theme-preview__label" id="theme-preview-label">Palette</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-card" id="settings-card-proxy">
+                <div class="settings-card__head">
+                  <span class="settings-card__icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                  <div>
+                    <h3>Прокси</h3>
+                    <p>HTTP или SOCKS5 для запросов к RuTracker</p>
+                  </div>
+                </div>
+                <div class="settings-card__body">
+                  <label class="switch-field">
+                    <span class="switch">
+                      <input type="checkbox" id="settings-proxy-enabled">
+                      <span class="switch__track"><span class="switch__thumb"></span></span>
+                    </span>
+                    <span>
+                      <span class="switch-field__title">Использовать прокси</span>
+                      <span class="switch-field__hint">Пароль не записывается в config.json</span>
+                    </span>
+                  </label>
+                  <div class="proxy-preset">
+                    <button class="button button--tonal button--small" id="settings-proxy-preset" type="button">
+                      <svg class="icon button__icon"><use href="#i-spark"></use></svg>
+                      <span>Прокси официального плагина RuTracker</span>
+                    </button>
+                    <span class="field__hint">HTTPS-прокси <code>ps1.blockme.site:443</code> и адрес <code>rutracker.org</code>, как в расширении. Используется только для запросов этого приложения.</span>
+                  </div>
+                  <div class="form-grid" id="proxy-fields">
+                    <label class="field field--select">
+                      <span class="field__label">Тип</span>
+                      <span class="select-wrap">
+                        <select id="settings-proxy-kind">
+                          <option value="http">HTTP</option>
+                          <option value="https">HTTPS (TLS-прокси)</option>
+                          <option value="socks5">SOCKS5</option>
+                          <option value="socks5h">SOCKS5 (remote DNS)</option>
+                        </select>
+                        <svg class="icon select-wrap__icon"><use href="#i-chevron-down"></use></svg>
+                      </span>
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Хост</span>
+                      <input id="settings-proxy-host" type="text" placeholder="127.0.0.1" spellcheck="false">
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Порт</span>
+                      <input id="settings-proxy-port" type="number" min="1" max="65535" placeholder="8080" inputmode="numeric">
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Пользователь</span>
+                      <input id="settings-proxy-user" type="text" placeholder="необязательно" spellcheck="false">
+                    </label>
+                    <label class="field field--wide">
+                      <span class="field__label">Пароль</span>
+                      <input id="settings-proxy-password" type="password" placeholder="Оставьте пустым, чтобы не менять" autocomplete="new-password">
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-card" id="settings-card-downloads">
+                <div class="settings-card__head">
+                  <span class="settings-card__icon"><svg class="icon"><use href="#i-download"></use></svg></span>
+                  <div>
+                    <h3>Загрузки</h3>
+                    <p>Куда сохранять .torrent-файлы</p>
+                  </div>
+                </div>
+                <div class="settings-card__body">
+                  <label class="field">
+                    <span class="field__label">Папка</span>
+                    <div class="field-with-action">
+                      <input id="settings-download-dir" type="text" placeholder="~/Downloads" spellcheck="false">
+                      <button class="icon-button" id="settings-open-dir" type="button" title="Открыть папку" aria-label="Открыть папку">
+                        <svg class="icon"><use href="#i-folder"></use></svg>
+                      </button>
+                    </div>
+                    <span class="field__hint">Поддерживаются ~, $HOME и $XDG_*.</span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Адрес RuTracker</span>
+                    <input id="settings-base-url" type="url" placeholder="https://rutracker.org" spellcheck="false">
+                    <span class="field__hint">Можно указать зеркало. Клиент сам добавит /forum/.</span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="settings-card settings-card--wide" id="settings-card-client">
+                <div class="settings-card__head">
+                  <span class="settings-card__icon"><svg class="icon"><use href="#i-send"></use></svg></span>
+                  <div>
+                    <h3>Torrent-клиент</h3>
+                    <p>Отправка раздачи в qBittorrent или Transmission WebUI</p>
+                  </div>
+                </div>
+                <div class="settings-card__body">
+                  <div class="form-grid">
+                    <label class="field field--select">
+                      <span class="field__label">Клиент</span>
+                      <span class="select-wrap">
+                        <select id="settings-client-kind">
+                          <option value="none">Не использовать</option>
+                          <option value="qbittorrent">qBittorrent WebUI</option>
+                          <option value="transmission">Transmission RPC</option>
+                        </select>
+                        <svg class="icon select-wrap__icon"><use href="#i-chevron-down"></use></svg>
+                      </span>
+                    </label>
+                    <label class="field field--wide">
+                      <span class="field__label">Адрес WebUI</span>
+                      <input id="settings-client-url" type="url" placeholder="http://127.0.0.1:8080" spellcheck="false">
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Пользователь</span>
+                      <input id="settings-client-user" type="text" placeholder="admin" spellcheck="false">
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Пароль</span>
+                      <input id="settings-client-password" type="password" placeholder="Оставьте пустым, чтобы не менять" autocomplete="new-password">
+                    </label>
+                  </div>
+                  <div class="inline-actions">
+                    <button class="button button--outlined button--small" id="settings-test-client" type="button"><svg class="icon"><use href="#i-activity"></use></svg> Проверить соединение</button>
+                    <span class="inline-status" id="settings-client-result" role="status"></span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-card settings-card--about" id="settings-card-about">
+                <div class="settings-card__head">
+                  <span class="settings-card__icon"><svg class="icon"><use href="#i-info"></use></svg></span>
+                  <div>
+                    <h3>О приложении</h3>
+                    <p id="settings-version">RuTracker Desktop</p>
+                  </div>
+                </div>
+                <div class="settings-card__body">
+                  <p class="muted">Нативный клиент RuTracker.org для Arch Linux. Tauri 2, Rust, Material Design 3. Данные аккаунта остаются на этом устройстве.</p>
+                  <div class="about-tags">
+                    <span class="tag">cp1251 → UTF-8</span>
+                    <span class="tag">keyring / AES-256-GCM</span>
+                    <span class="tag">Noctalia v5</span>
+                    <span class="tag">Tauri 2</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="settings-savebar">
+              <span class="settings-savebar__hint" id="settings-dirty">Изменения не сохранены</span>
+              <div class="settings-savebar__actions">
+                <button class="button button--text" id="settings-reset" type="button">Сбросить</button>
+                <button class="button button--filled" id="settings-save" type="submit"><svg class="icon"><use href="#i-check"></use></svg> Сохранить настройки</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Login -->
+  <dialog class="dialog dialog--login" id="login-dialog" aria-labelledby="login-title">
+    <div class="dialog__surface">
+      <header class="dialog__head">
+        <span class="dialog__icon"><svg class="icon"><use href="#i-user"></use></svg></span>
+        <div>
+          <h2 id="login-title">Вход в RuTracker</h2>
+          <p>Основной способ — Firefox с импортом cookies. Логин и пароль можно ввести ниже.</p>
+        </div>
+        <button class="icon-button dialog__close" type="button" data-close-dialog="login-dialog" aria-label="Закрыть">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <form id="login-form" class="dialog__body">
+        <div class="login-browser" id="login-browser-card">
+          <div class="login-browser__text">
+            <strong><svg class="icon"><use href="#i-shield"></use></svg> Вход через Firefox</strong>
+            <p>Приложение откроет RuTracker в Firefox. Войдите в аккаунт и пройдите проверку Cloudflare — cookies сессии импортируются автоматически.</p>
+            <p class="field__hint" id="login-browser-status" hidden>Ожидаем вход в Firefox…</p>
+          </div>
+          <button class="button button--filled" id="login-browser" type="button">
+            <span class="button__spinner" hidden></span>
+            <svg class="icon button__icon"><use href="#i-external"></use></svg>
+            <span>Открыть Firefox и войти</span>
+          </button>
+          <button class="button button--text button--small" id="login-import" type="button">
+            <span class="button__spinner" hidden></span>
+            <svg class="icon button__icon"><use href="#i-download"></use></svg>
+            <span>Уже вошёл — импортировать сессию</span>
+          </button>
+        </div>
+        <p class="login-divider"><span>или по логину и паролю</span></p>
+        <label class="field">
+          <span class="field__label">Имя пользователя</span>
+          <input id="login-username" type="text" autocomplete="username" spellcheck="false" required>
+        </label>
+        <label class="field">
+          <span class="field__label">Пароль</span>
+          <div class="field-with-action">
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <button class="icon-button" id="login-password-toggle" type="button" title="Показать пароль" aria-label="Показать пароль">
+              <svg class="icon"><use href="#i-eye"></use></svg>
+            </button>
+          </div>
+        </label>
+        <div class="captcha-block" id="captcha-block" hidden>
+          <img id="captcha-image" alt="Код подтверждения RuTracker">
+          <label class="field">
+            <span class="field__label">Код с картинки</span>
+            <input id="login-captcha" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Введите код">
+          </label>
+          <p class="field__hint" id="captcha-hint">Если код не читается, закройте окно и попробуйте снова.</p>
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <div class="dialog__actions">
+          <button class="button button--text" type="button" data-close-dialog="login-dialog">Закрыть</button>
+          <button class="button button--tonal" id="login-submit" type="submit">
+            <span class="button__spinner" hidden></span>
+            <svg class="icon button__icon"><use href="#i-key"></use></svg>
+            <span>Войти по паролю</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog class="dialog dialog--confirm" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog__surface">
+      <header class="dialog__head">
+        <span class="dialog__icon dialog__icon--warning"><svg class="icon"><use href="#i-alert"></use></svg></span>
+        <div>
+          <h2 id="confirm-title">Подтвердите действие</h2>
+          <p id="confirm-text">Вы уверены?</p>
+        </div>
+      </header>
+      <div class="dialog__actions">
+        <button class="button button--text" id="confirm-cancel" type="button">Отмена</button>
+        <button class="button button--filled" id="confirm-ok" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Image lightbox -->
+  <dialog class="dialog dialog--image" id="image-dialog" aria-label="Просмотр изображения">
+    <button class="icon-button dialog__close dialog__close--floating" type="button" data-close-dialog="image-dialog" aria-label="Закрыть">
+      <svg class="icon"><use href="#i-close"></use></svg>
+    </button>
+    <img id="image-dialog-img" alt="">
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
